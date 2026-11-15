@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Copyright (C) 2026 Wilson Ying <wilson@exynos-theseus.org> -->
+<!--
+  Exynos Theseus local manifest for LineageOS 24.0 (android-17.0.0_r1; Galaxy S II, GT-I9100).
+  Usage: repo init the LineageOS/android manifest (branch lineage-24.0, with git-lfs),
+  copy this file to .repo/local_manifests/ and run repo sync.
+  vendor/samsung/i9100 (proprietary files) is not part of this manifest.
+-->
+<manifest>
+  <remote name="exynos-theseus"
+          fetch="https://github.com/Exynos-Theseus/"
+          revision="lineage-24.0" />
+
+  <project name="android_device_samsung_i9100"
+           path="device/samsung/i9100"
+           remote="exynos-theseus" />
+
+  <!-- Linux 6.12.117 + Theseus patches + theseus_i9100_defconfig.  Not built by AOSP: the kernel
+       is built reproducibly outside the Android build and staged into device/samsung/i9100-kernel;
+       this checkout is the matching source. -->
+  <project name="android_kernel_samsung_i9100"
+           path="kernel/samsung/i9100"
+           remote="exynos-theseus"
+           clone-depth="1" />
+</manifest>

@@ -1,0 +1,8 @@
+Exynos Theseus: licensing
+
+Copyright (C) 2026 Wilson Ying <wilson@exynos-theseus.org>
+
+Each file written for Exynos Theseus states its license with an SPDX-License-Identifier line
+where the file format allows it. Files without one follow the rules below.
+
+- Manifests: Apache-2.0, see LICENSES/Apache-2.0.txt
