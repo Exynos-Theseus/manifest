@@ -12,6 +12,19 @@
           fetch="https://github.com/Exynos-Theseus/"
           revision="lineage-24.0" />
 
+  <!-- Upstream Mesa for Lima (Mali-400).  AOSP's external/mesa3d has no EGL/GLES and no lima
+       in its Android.bp; upstream Mesa's android/Android.mk (meson, AOSP clang) is the build
+       path AOSP itself allowlists (build/soong/ui/build/androidmk_denylist.go:
+       "external/mesa/android/Android.mk").  Pinned to mesa-26.2.7. -->
+  <remote name="freedesktop"
+          fetch="https://gitlab.freedesktop.org/" />
+  <project name="mesa/mesa"
+           path="external/mesa"
+           remote="freedesktop"
+           revision="b69adc2adfbfe3eb985bd66cd06c61ca719ae9ae"
+           upstream="refs/tags/mesa-26.2.7"
+           clone-depth="1" />
+
   <project name="android_device_samsung_i9100"
            path="device/samsung/i9100"
            remote="exynos-theseus" />
