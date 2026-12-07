@@ -2,15 +2,35 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <!-- Copyright (C) 2026 Wilson Ying <wilson@exynos-theseus.org> -->
 <!--
-  Exynos Theseus local manifest for LineageOS 24.0 (android-17.0.0_r1; Galaxy S II, GT-I9100).
-  Usage: repo init the LineageOS/android manifest (branch lineage-24.0, with git-lfs),
-  copy this file to .repo/local_manifests/ and run repo sync.
-  vendor/samsung/i9100 (proprietary files) is not part of this manifest.
+  Exynos Theseus local manifest for LineageOS 24.0 (Android 17): Samsung Galaxy S II, GT-I9100.
+
+    repo init -u https://github.com/LineageOS/android.git -b lineage-24.0 (with the git-lfs option)
+    mkdir -p .repo/local_manifests
+    cp theseus.xml .repo/local_manifests/
+    repo sync
+    source build/envsetup.sh
+    breakfast i9100
+    brunch i9100
 -->
 <manifest>
   <remote name="exynos-theseus"
           fetch="https://github.com/Exynos-Theseus/"
           revision="lineage-24.0" />
+  <remote name="lost-mysteries"
+          fetch="https://github.com/Lost-Mysteries/"
+          revision="lineage-24.0" />
+
+  <!-- Device, kernel (built inline from source) and proprietary files -->
+  <project name="android_device_samsung_i9100"
+           path="device/samsung/i9100"
+           remote="exynos-theseus" />
+  <project name="android_kernel_samsung_i9100"
+           path="kernel/samsung/i9100"
+           remote="exynos-theseus"
+           clone-depth="1" />
+  <project name="android_vendor_samsung_i9100"
+           path="vendor/samsung/i9100"
+           remote="lost-mysteries" />
 
   <!-- Upstream Mesa for Lima (Mali-400).  AOSP's external/mesa3d has no EGL/GLES and no lima
        in its Android.bp; upstream Mesa's android/Android.mk (meson, AOSP clang) is the build
@@ -25,15 +45,20 @@
            upstream="refs/tags/mesa-26.2.7"
            clone-depth="1" />
 
-  <project name="android_device_samsung_i9100"
-           path="device/samsung/i9100"
+  <!-- Upstream projects with Exynos Theseus changes (each: the upstream revision + our commits) -->
+  <!-- minigbm: a dumb-buffer backend for exynos-drm, without holding DRM master -->
+  <remove-project name="platform/external/minigbm" />
+  <project name="android_external_minigbm"
+           path="external/minigbm"
            remote="exynos-theseus" />
-
-  <!-- Linux 6.12.117 + Theseus patches + theseus_i9100_defconfig.  Not built by AOSP: the kernel
-       is built reproducibly outside the Android build and staged into device/samsung/i9100-kernel;
-       this checkout is the matching source. -->
-  <project name="android_kernel_samsung_i9100"
-           path="kernel/samsung/i9100"
-           remote="exynos-theseus"
-           clone-depth="1" />
+  <!-- Skia: recognise Mesa lima's "Mali400" renderer string as Mali-4xx -->
+  <remove-project name="platform/external/skia" />
+  <project name="android_external_skia"
+           path="external/skia"
+           remote="exynos-theseus" />
+  <!-- NetBpfLoad: accept a 32-bit ARM kernel with 32-bit userspace -->
+  <remove-project name="LineageOS/android_packages_modules_Connectivity" />
+  <project name="android_packages_modules_Connectivity"
+           path="packages/modules/Connectivity"
+           remote="exynos-theseus" />
 </manifest>
